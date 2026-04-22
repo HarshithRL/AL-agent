@@ -1,0 +1,39 @@
+[project]
+name = "al_analyst"
+version = "0.1.0"
+description = "Ashok Leyland supervisor + Genie-backed analyst subagent (Databricks LangGraph)."
+requires-python = ">=3.11"
+dependencies = [
+    "mlflow[databricks]>=3.1.3",
+    "langgraph>=0.3.0",
+    "langchain-core>=0.3.0",
+    "databricks-langchain>=0.18.0",
+    "databricks-sdk>=0.50.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "ruff>=0.8.0"]
+
+[tool.pyright]
+include = ["agent_server"]
+executionEnvironments = [
+    { root = "agent_server" },
+]
+typeCheckingMode = "basic"
+# All four rules below are silenced for intentional mlflow patterns:
+# - reportPrivateImportUsage: mlflow re-exports ResponsesAgent / the
+#   `mlflow.langchain` submodule via __init__ side effects.
+# - reportIncompatibleMethodOverride: ResponsesAgent's predict/predict_stream
+#   have sync signatures, but AgentServer runs async overrides at runtime.
+# - reportArgumentType / reportCallIssue: ResponsesAgentResponse and
+#   ResponsesAgentStreamEvent accept dict literals at runtime, but their
+#   shipped type stubs declare typed OutputItem/event models.
+reportPrivateImportUsage = "none"
+reportIncompatibleMethodOverride = "none"
+reportArgumentType = "none"
+reportCallIssue = "none"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,24 @@
+command:
+  - python
+  - start_server.py
+env:
+  - name: MLFLOW_TRACKING_URI
+    value: "databricks"
+  - name: AL_ENV
+    value: "Development"
+
+  # MLflow experiment — bound from the DAB resource of the same name
+  - name: MLFLOW_EXPERIMENT_ID
+    valueFrom: mlflow-experiment
+  - name: MLFLOW_EXPERIMENT_NAME
+    value: "/Users/harshith.r@diggibyte.com/al-agent"
+
+  # LLM endpoint
+  - name: LLM_ENDPOINT_NAME
+    value: "databricks-claude-opus-4-7"
+
+  # Genie Space — bound from the DAB genie-space resource
+  - name: GENIE_SPACE_ID
+    value: "01f13da70dac18ebbfd4b57892433449"
+  - name: GENIE_SPACE_DESCRIPTION
+    value: "Ashok Leyland sales, production, aftermarket, and dealer KPIs"

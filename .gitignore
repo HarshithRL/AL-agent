@@ -1,0 +1,30 @@
+# Ignore all virtual environments recursively
+**/env/
+**/venv/
+**/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest cache
+.pytest_cache/
+
+# OS files
+.DS_Store
+
+# IDE / tooling
+.claude/
+.vscode/
+.idea/
+.databricks/
+
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.ds
+.env.*
